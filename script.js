@@ -189,7 +189,8 @@ form?.addEventListener("submit", async (event) => {
     if (formError) formError.hidden = true;
     if (success) {
       success.style.display = "block";
-      success.scrollIntoView({ behavior: "smooth", block: "center" });
+      const giftSection = document.querySelector(".gift-section");
+      giftSection?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   } catch (error) {
     if (formError) {
