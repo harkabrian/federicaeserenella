@@ -181,6 +181,7 @@ form?.addEventListener("submit", async (event) => {
       } catch {}
       throw new Error(message);
     }
+    const attending = isAttending();
     form.reset();
     renderNameFields();
     form.querySelectorAll("input:not([type='hidden']), select, textarea").forEach((el) => el.disabled = true);
@@ -189,8 +190,12 @@ form?.addEventListener("submit", async (event) => {
     if (formError) formError.hidden = true;
     if (success) {
       success.style.display = "block";
-      const giftSection = document.querySelector(".gift-section");
-      giftSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (attending) {
+        const giftSection = document.querySelector(".gift-section");
+        giftSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
   } catch (error) {
     if (formError) {
